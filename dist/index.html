@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Planner App</h1>
+            <p>Organize your tasks with different frequencies</p>
+        </header>
+
+        <section class="task-form">
+            <h2>Create New Task</h2>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="title">Task Title *</label>
+                    <input type="text" id="title" name="title" required placeholder="Enter task title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Enter task description (optional)"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="start_date">Start Date *</label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="frequency">Frequency *</label>
+                        <select id="frequency" name="frequency" required>
+                            <option value="">Select frequency</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="fortnightly">Fortnightly</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button type="submit" class="btn">Create Task</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="tasks-container">
+            <div class="view-toggle">
+                <div class="view-buttons">
+                    <button class="view-btn active" id="listViewBtn" onclick="showListView()">List View</button>
+                    <button class="view-btn" id="calendarViewBtn" onclick="showCalendarView()">Calendar View</button>
+                </div>
+                
+                <div class="task-filters" id="taskFilters">
+                    <button class="filter-btn active" data-filter="all">All Tasks</button>
+                    <button class="filter-btn" data-filter="daily">Daily</button>
+                    <button class="filter-btn" data-filter="weekly">Weekly</button>
+                    <button class="filter-btn" data-filter="monthly">Monthly</button>
+                    <button class="filter-btn" data-filter="fortnightly">Fortnightly</button>
+                </div>
+            </div>
+
+            <!-- List View -->
+            <div id="listView">
+                <div id="taskList" class="task-list">
+                    <div class="loading">Loading tasks...</div>
+                </div>
+            </div>
+
+            <!-- Calendar View -->
+            <div id="calendarView" class="hidden">
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button class="btn-secondary" onclick="previousMonth()">← Previous</button>
+                        <div class="calendar-month-year" id="currentMonth">December 2025</div>
+                        <button class="btn-secondary" onclick="nextMonth()">Next →</button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Task Details Modal -->
+    <div id="taskModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTaskTitle">Task Details</h2>
+                <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Description</h3>
+                    <p id="modalTaskDescription">No description available</p>
+                </div>
+                <div class="modal-section">
+                    <h3>Frequency</h3>
+                    <p id="modalTaskFrequency"></p>
+                </div>
+                <div class="modal-section">
+                    <h3>Created</h3>
+                    <p id="modalTaskCreated"></p>
+                </div>
+                <div class="modal-section">
+                    <h3>Next Occurrence</h3>
+                    <p id="modalTaskNextOccurrence"></p>
+                </div>
+                <div class="modal-section">
+                    <h3>Status</h3>
+                    <p id="modalTaskStatus"></p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="modalCompleteBtn" class="btn" onclick="handleModalMarkDone()">Mark as Done</button>
+                <button class="btn-delete" onclick="handleModalDelete()">Delete Task</button>
+                <button class="btn-secondary" onclick="closeTaskModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Planner App</title>
+</head>
+<body>
+    <h1>Testing Planner App</h1>
+    <button onclick="testCreateTask()">Test Create Task</button>
+    <button onclick="testGetTasks()">Test Get Tasks</button>
+    <button onclick="testDeleteTask()">Test Delete Task</button>
+    <div id="results"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3030/api';
+        let testTaskId = null;
+
+        async function testCreateTask() {
+            try {
+                const response = await fetch(`${API_BASE}/tasks`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        title: 'Test Task ' + Date.now(),
+                        description: 'This is a test task',
+                        frequency: 'daily'
+                    })
+                });
+
+                console.log('Create response status:', response.status);
+                const data = await response.json();
+                console.log('Create response data:', data);
+                
+                testTaskId = data.id;
+                document.getElementById('results').innerHTML += '<p>✅ Create task successful: ' + JSON.stringify(data) + '</p>';
+            } catch (error) {
+                console.error('Create task error:', error);
+                document.getElementById('results').innerHTML += '<p>❌ Create task error: ' + error.message + '</p>';
+            }
+        }
+
+        async function testGetTasks() {
+            try {
+                const response = await fetch(`${API_BASE}/tasks`);
+                console.log('Get response status:', response.status);
+                const data = await response.json();
+                console.log('Get response data:', data);
+                
+                document.getElementById('results').innerHTML += '<p>✅ Get tasks successful: ' + JSON.stringify(data) + '</p>';
+            } catch (error) {
+                console.error('Get tasks error:', error);
+                document.getElementById('results').innerHTML += '<p>❌ Get tasks error: ' + error.message + '</p>';
+            }
+        }
+
+        async function testDeleteTask() {
+            if (!testTaskId) {
+                document.getElementById('results').innerHTML += '<p>⚠️ No test task ID to delete</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/tasks/${testTaskId}`, {
+                    method: 'DELETE'
+                });
+
+                console.log('Delete response status:', response.status);
+                const data = await response.json();
+                console.log('Delete response data:', data);
+                
+                document.getElementById('results').innerHTML += '<p>✅ Delete task successful: ' + JSON.stringify(data) + '</p>';
+            } catch (error) {
+                console.error('Delete task error:', error);
+                document.getElementById('results').innerHTML += '<p>❌ Delete task error: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>
