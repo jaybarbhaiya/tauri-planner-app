@@ -9,12 +9,12 @@ use axum::{
 };
 use tower_http::cors::{Any, CorsLayer};
 use tower_http::services::ServeDir;
-use database::AppState;
+
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Initialize in-memory database
-    let state: AppState = std::sync::Arc::new(std::sync::Mutex::new(std::collections::HashMap::new()));
+    // Initialize SQLite database
+    let state = database::init_database().await?;
 
     // CORS configuration
     let cors = CorsLayer::new()
@@ -36,7 +36,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("🚀 Planner App starting on http://localhost:3030");
     println!("📁 Serving files from ./dist");
-    println!("💾 Using in-memory database");
+    println!("💾 Using SQLite database");
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3030").await?;
     axum::serve(listener, app).await?;
